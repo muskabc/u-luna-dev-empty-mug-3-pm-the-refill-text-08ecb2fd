@@ -12,6 +12,9 @@ TEXT = (
 
 
 def main() -> None:
+    # The gate takes 1 to 159 characters; keep the text inside it.
+    assert 1 <= len(TEXT) <= 159, len(TEXT)
+    assert "\n" not in TEXT
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
